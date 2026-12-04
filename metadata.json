@@ -1,0 +1,6 @@
+{
+  "name": "BURNT. — Not Made To Behave",
+  "description": "An experimental fast-food burger brand experience by Juice Creation. Bold food, loud personality, interactive burger builder, and cinematic intro.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

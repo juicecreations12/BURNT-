@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+:root {
+  --bg-carbon: #111111;
+  --bg-carbon-elevated: #1A1A1A;
+  --accent-flame: #F4511E;
+  --surface-cream: #F3EBDD;
+  --accent-acid: #DFFF35;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-carbon);
+    color: var(--surface-cream);
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--bg-carbon);
+    color: var(--surface-cream);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-acid);
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: 'Anton', Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+  letter-spacing: -0.01em;
+}
+
+.font-sans {
+  font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+}
+
+.font-mono {
+  font-family: 'Space Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Subtle distressed grain texture for dark carbon surfaces */
+.burnt-grain {
+  background-image: radial-gradient(rgba(243, 235, 221, 0.05) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+/* Lightweight compositor-only marquee */
+@keyframes burnt-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-burnt-marquee {
+  display: flex;
+  width: max-content;
+  animation: burnt-marquee 26s linear infinite;
+}
+
+.animate-burnt-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes builder-layer-drop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -18px, 0) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-builder-layer-drop {
+  animation: builder-layer-drop 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-burnt-marquee {
+    animation: none;
+  }
+
+  .animate-builder-layer-drop {
+    animation: none;
+  }
+}
